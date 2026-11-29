@@ -18,8 +18,6 @@ class Membrane{
 
     std::vector<std::vector<double>> displacement; // 2D vector to store the displacement values of the membrane
 
-
-
     public:
     
     double getWidth() const;
@@ -28,16 +26,11 @@ class Membrane{
     double getSMD() const;
     int getGridLength() const;
     int getGridWidth() const;
-   
 
     void setWidth(double width);
     void setLength(double length);
     void setTension(double tension);
     void setSMD(double surface_mass_density);
-    // void setGridLength(int gridLength);
-    // void setGridWidth(int gridWidth);
-
-  
 
     // constructor of the membrane
     Membrane(double width, double length, double tension, double surface_mass_density, int gridLength, int gridWidth)

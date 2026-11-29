@@ -17,7 +17,6 @@ class WaveSolver{
     double c;
     double gamma;
 
-    // double F;
     int shakerX;
     int shakerY;
     
@@ -30,8 +29,7 @@ class WaveSolver{
 
     public:
 
-
-    WaveSolver(Membrane& membrane, double dt, double gamma, double amplitude, double frequency, int shakerX, int shakerY)
+    WaveSolver(Membrane& membrane, double dt, double gamma, double amplitude, double frequency)
     : membrane(membrane),
     dt(dt),
     dx(0.0),
@@ -41,8 +39,6 @@ class WaveSolver{
     frequency(frequency),
     gamma(gamma),
     time(0.0)
-    shakerX(shakerX),
-    shakerY(shakerY)
     
     {
         if(dt <= 0 || gamma < 0){
@@ -53,6 +49,8 @@ class WaveSolver{
             throw std::invalid_argument("Grid dimensions must be at least 3");
         }
 
+        shakerX = membrane.getGridLength() / 2;
+        shakerY = membrane.getGridWidth() / 2;
 
         dx = (membrane.getWidth()) / (double)(membrane.getGridWidth() - 1);
         

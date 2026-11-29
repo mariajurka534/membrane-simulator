@@ -46,9 +46,7 @@
         }
         this->surface_mass_density = surface_mass_density;
     };
-    // void Membrane::setGridLength(int gridLength);
-    // void Membrane::setGridWidth(int gridWidth);
-
+    
 
     double Membrane::getDisplacement(int x, int y) const{
 

@@ -7,6 +7,7 @@
 #include <thread>
 #include <chrono>
 #include <algorithm>
+#include "ResonanceCalculator.hpp"
 
 int main()
 {
@@ -23,22 +24,32 @@ int main()
 
     Membrane membrane(1.0, 1.0, 1.0, 1.0, 102, 102);
 
+    ResonanceCalculator calculator(membrane);
+
+    std::cout << calculator.natural_frequency(1, 1) << "\n";
+    std::cout << calculator.natural_frequency(1, 2) << "\n";
+    std::cout << calculator.natural_frequency(2, 2) << "\n";
+
+    double f1 = calculator.natural_frequency(2, 2);
+
         float cellWidth = 800.0f / membrane.getGridWidth();
         float cellHeight = 800.0f / membrane.getGridLength();
 
     // membrane.setDisplacement(50, 50, 0.05);
 
-    WaveSolver solver(membrane, 0.005, 0.4, 0.05, 10, 50, 50);
+    WaveSolver solver(membrane, 0.005, 0.04, 0.05, f1);
 
     sf::RectangleShape cell(sf::Vector2f(cellWidth, cellHeight));
     
+    
+
     while (window.isOpen())
     {
         sf::Event event;
 
         solver.update();
 
-        
+        // std::cout << membrane.getDisplacement(50, 50) << std::endl;
 
         while (window.pollEvent(event))
         {
@@ -58,7 +69,7 @@ int main()
 
             double value = membrane.getDisplacement(i, j);
 
-            double maxDisplacement = 0.02;
+            double maxDisplacement = 0.000002;
             double normalized = value / maxDisplacement;
 
             normalized = std::max(-1.0, std::min(1.0, normalized));
