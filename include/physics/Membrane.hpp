@@ -6,6 +6,8 @@
 
 class Membrane{
 
+    friend class WaveSolver;
+
     private:
     double width;
     double length;

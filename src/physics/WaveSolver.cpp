@@ -2,9 +2,21 @@
 #include "Membrane.hpp"
 #include <cmath>
 #include <iostream>
+#include <stdexcept>
 
 #define M_PI 3.14159265358979323846
 
+    void WaveSolver::setFrequency(double frequency)
+    {
+        if (frequency <= 0.0)
+        {
+            throw std::invalid_argument(
+                "Frequency must be positive."
+            );
+        }
+
+        this->frequency = frequency;
+    }
 
     double WaveSolver::calculateLaplacian(int x, int y) const {
 
@@ -55,13 +67,6 @@
 
     void WaveSolver::update(){ 
         
-        // double F = amplitude * std::sin(2*3.14*frequency*time);
-
-        // we create grid for the next displacement
-        std::vector<std::vector<double>> nextDisplacement(
-        membrane.getGridLength(),
-        std::vector<double>(membrane.getGridWidth(), 0.0)
-        );
 
         // calculate the next displacement for every interior point
           for (int i = 1; i < membrane.getGridLength() - 1; i++) {
@@ -73,18 +78,19 @@
                 // we use the wave equation to calc next displacement
                 nextDisplacement[i][j] = (2*current - (1-gamma*dt)*previousDisplacement[i][j] + c*c*dt*dt*laplacian + dt*dt*calculateExcitation(i,j))/(1+gamma*dt);
 
+
                 }
         }
 
         applyBoundaryConditions(nextDisplacement);
 
-        
         for (int i = 1; i < membrane.getGridLength() - 1; i++) {
             for (int j = 1; j < membrane.getGridWidth() - 1; j++) {
-                
+
                 previousDisplacement[i][j] = membrane.getDisplacement(i,j);
 
                 membrane.setDisplacement(i, j, nextDisplacement[i][j]);
+
             }
         }
 

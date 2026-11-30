@@ -26,8 +26,11 @@ class WaveSolver{
 
     Membrane& membrane;
     std::vector<std::vector<double>> previousDisplacement;
+    std::vector<std::vector<double>> nextDisplacement;
 
     public:
+
+    void setFrequency(double frequency);
 
     WaveSolver(Membrane& membrane, double dt, double gamma, double amplitude, double frequency)
     : membrane(membrane),
@@ -61,7 +64,8 @@ class WaveSolver{
         checkStability();
 
         previousDisplacement.resize(membrane.getGridLength(), std::vector<double>(membrane.getGridWidth(), 0.0));
-
+        nextDisplacement.resize(membrane.getGridLength(),std::vector<double>(membrane.getGridWidth(), 0.0)
+);
     };
 
     void update();
