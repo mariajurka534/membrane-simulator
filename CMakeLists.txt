@@ -13,7 +13,7 @@ add_executable(membrane_simulator
     src/physics/Membrane.cpp
     src/physics/WaveSolver.cpp
     src/physics/ResonanceCalculator.cpp
-    src/physics/Slider.cpp
+    src/UI.cpp
 )
 
 target_include_directories(membrane_simulator PRIVATE

@@ -8,72 +8,21 @@
 #include <chrono>
 #include <algorithm>
 #include "ResonanceCalculator.hpp"
-// #include "Slider.hpp"
+#include <stdexcept>
+#include "UI.hpp"
 
-
-sf::Color rainbowColor(double normalized)
-{
-    // Clamp the value between -1 and 1
-    normalized = std::max(-1.0, std::min(1.0, normalized));
-
-    // Convert -1...1 into 0...1
-    double t = (normalized + 1.0) / 2.0;
-
-    // Rainbow hue: 240 degrees (blue) to 0 degrees (red)
-    double hue = (1.0 - t) * 240.0;
-
-    double saturation = 1.0;
-    double value = 1.0;
-
-    double chroma = value * saturation;
-    double h = hue / 60.0;
-    double x = chroma * (1.0 - std::abs(std::fmod(h, 2.0) - 1.0));
-
-    double r = 0.0, g = 0.0, b = 0.0;
-
-    if (h < 1.0) {
-        r = chroma;
-        g = x;
-    }
-    else if (h < 2.0) {
-        r = x;
-        g = chroma;
-    }
-    else if (h < 3.0) {
-        g = chroma;
-        b = x;
-    }
-    else if (h < 4.0) {
-        g = x;
-        b = chroma;
-    }
-    else if (h < 5.0) {
-        r = x;
-        b = chroma;
-    }
-    else {
-        r = chroma;
-        b = x;
-    }
-
-    double m = value - chroma;
-
-    return sf::Color(
-        static_cast<sf::Uint8>((r + m) * 255),
-        static_cast<sf::Uint8>((g + m) * 255),
-        static_cast<sf::Uint8>((b + m) * 255)
-    );
-}
 
 
 int main()
 {
+    UI ui;
+
     // we set the frame around the membrane
     float offsetX = 50.0f;
     float offsetY = 50.0f;
 
     // !!! modes - need to write ui for that 
-    int modeM = 4;
+    int modeM = 1;
     int modeN = 4;
 
     // render sfml window
@@ -102,12 +51,18 @@ int main()
     // we create a cell
     sf::RectangleShape cell(sf::Vector2f(cellWidth, cellHeight));
     
+
     
     // drawing all cells while window is open
     while (window.isOpen())
     {
         sf::Event event;
 
+        // spacing between the buttons
+        float a = 0;
+        float b = 0;
+
+        
         for (int i = 0; i < 16; i++) {
             solver.update();
         }
@@ -138,7 +93,7 @@ int main()
 
             normalized = std::max(-1.0, std::min(1.0, normalized));
 
-            sf::Color color = rainbowColor(normalized);
+            sf::Color color = ui.rainbowColor(normalized);
 
             cell.setFillColor(color);
             window.draw(cell);
@@ -146,8 +101,55 @@ int main()
             }   
         }
 
+        // modes
+        for(int i = 0; i < 5; i++){
+
+        sf::RectangleShape button = ui.createButton(
+        900.f + a, 200.f, sf::Color::Blue
+        );
+
+        sf::Text buttonText = ui.fontForButton(std::to_string(i + 1), 920.f + a, 208.f);
+        
+        window.draw(button);
+        window.draw(buttonText);
+
+        a = a + 65.f;
+        
+        }
+
+        //nodes
+        for(int i = 0; i < 5; i++){
+
+        sf::RectangleShape button2 = ui.createButton(
+        900.f + b, 270.f, sf::Color::Red
+        );
+
+        sf::Text buttonText2 = ui.fontForButton(std::to_string(i + 1), 920.f + b, 278.f);
+        
+        window.draw(button2);
+        window.draw(buttonText2);
+
+        b = b + 65.f;
+        
+        }
+
         window.display();
     }
+
+
+    
+        // for(int i = 0; i < 5; i++){
+
+        // sf::RectangleShape button = ui.createButton(
+        // 900.f, 200.f + i * 65.f, sf::Color::Blue
+        // );
+
+        // sf::Text buttonText = ui.fontForButton(std::to_string(i + 1), 920.f, 208.f + i * 65.f);
+        
+        // window.draw(button);
+        // window.draw(buttonText);
+
+        // }
 
     return 0;
 }
