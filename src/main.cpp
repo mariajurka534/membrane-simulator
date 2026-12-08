@@ -21,9 +21,9 @@ int main()
     float offsetX = 50.0f;
     float offsetY = 50.0f;
 
-    // !!! modes - need to write ui for that 
+    // !!! modes - need to write ui for that  DONE
     int modeM = 1;
-    int modeN = 4;
+    int modeN = 1;
 
     // render sfml window
     sf::RenderWindow window(
@@ -71,7 +71,41 @@ int main()
         {
             if (event.type == sf::Event::Closed)
                 window.close();
+
+            if(event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left){
+
+                sf::Vector2i mousePixel = sf::Mouse::getPosition(window);
+                sf::Vector2f mousePosition = window.mapPixelToCoords(mousePixel);
+
+                // chcecking the first row
+                for(int i = 0; i < 5; i++){
+                    sf::FloatRect buttonBounds(900.f + i * 65.f, 200.f, 45.f, 40.f);
+                
+                    if (buttonBounds.contains(mousePosition)) {
+                        modeM = i + 1;
+                    }
+                
+                }
+
+                // second row
+                for (int i = 0; i < 5; i++) {
+                    sf::FloatRect buttonBounds(
+                        900.f + i * 65.f, 270.f, 45.f, 40.f
+                    );
+
+                    if (buttonBounds.contains(mousePosition)) {
+                        modeN = i + 1;
+                    }
+                }
+
+                double newFrequency = calculator.natural_frequency(modeM, modeN);
+
+                solver.setFrequency(newFrequency);
+                
+            }
+
         }
+
 
         window.clear(sf::Color::White);
         
@@ -100,6 +134,8 @@ int main()
 
             }   
         }
+
+        
 
         // modes
         for(int i = 0; i < 5; i++){
@@ -133,23 +169,54 @@ int main()
         
         }
 
-        window.display();
-    }
+        // modes clicked
+        for (int i = 0; i < 5; i++) {
+            sf::Color buttonColor =
+                (modeM == i + 1)
+                ? sf::Color::Blue
+                : sf::Color(150, 150, 150);
 
+            sf::RectangleShape button = ui.createButton(
+                900.f + i * 65.f,
+                200.f,
+                buttonColor
+            );
 
-    
-        // for(int i = 0; i < 5; i++){
+            sf::Text buttonText = ui.fontForButton(
+                std::to_string(i + 1),
+                920.f + i * 65.f,
+                208.f
+            );
 
-        // sf::RectangleShape button = ui.createButton(
-        // 900.f, 200.f + i * 65.f, sf::Color::Blue
-        // );
+            window.draw(button);
+            window.draw(buttonText);
+        }
 
-        // sf::Text buttonText = ui.fontForButton(std::to_string(i + 1), 920.f, 208.f + i * 65.f);
-        
-        // window.draw(button);
-        // window.draw(buttonText);
+        // nodes clicked
+        for (int i = 0; i < 5; i++) {
+            sf::Color buttonColor =
+                (modeN == i + 1)
+                ? sf::Color::Red
+                : sf::Color(150, 150, 150);
 
-        // }
+            sf::RectangleShape button = ui.createButton(
+                900.f + i * 65.f,
+                270.f,
+                buttonColor
+            );
+
+            sf::Text buttonText = ui.fontForButton(
+                std::to_string(i + 1),
+                920.f + i * 65.f,
+                278.f
+            );
+
+            window.draw(button);
+            window.draw(buttonText);
+        }
+
+            window.display();
+        }
 
     return 0;
 }
